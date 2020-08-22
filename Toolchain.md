@@ -10,7 +10,7 @@ Extracting the strings from the binary files and browsing the filesystem, I coll
 So I downloaded crosstool-NG, I set it up and I tried to compile it.
 But I encountered several compilation problems with gcc 4.6.1. I had to use a newer version and the first version I got to work is 4.7.2.
 
-In this release, you can find the compiled toolchain and the config files I used to build it (crosstool-NG config file and uclibc config file).
+In this release page, you can find the compiled toolchain and the config files I used to build it (crosstool-NG config file and uclibc config file).
 
 https://github.com/roleoroleo/sonoff-hack/releases/tag/toolchain-0.0.1
 
