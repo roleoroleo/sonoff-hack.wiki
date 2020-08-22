@@ -8,7 +8,7 @@ Extracting the strings from the binary files and browsing the filesysten, I coll
 - crosstool-NG 1.18.0
 
 So I downloaded crosstool-NG, I set it up and I tried to compile it.
-But I encountered several compilation problems with gcc 4.6.1. I had to use a newer version and the first version I got to work is 4.7.3.
+But I encountered several compilation problems with gcc 4.6.1. I had to use a newer version and the first version I got to work is 4.7.2.
 
 The compressed archive contains the compiled toolchain and the config files I used to build it (crosstool-NG config file and uclibc config file).
 
