@@ -1,7 +1,7 @@
 I didn't find a pre-compiled toolchain for this platform, so I compiled it from scratch using crosstool-NG.
 
 First, I looked for informations about the libc version and the compiler.
-Extracting the strings from the binary files and browsing the filesysten, I collect these informations:
+Extracting the strings from the binary files and browsing the filesystem, I collect these informations:
 - uclibc 0.9.33.2
 - libstdc ++ 6.0.16
 - gcc 4.6.1
