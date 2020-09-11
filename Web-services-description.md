@@ -16,7 +16,65 @@ http://IP:8080/cgi-bin/snapshot.sh
 http://IP:8080/cgi-bin/record.sh?name=NAME
 
 Start recording of a short video: about 40 seconds starting 5 seconds in the past.
+
 Returns the path of the file.
+
+## Motion events management
+### List directories
+http://IP:8080/cgi-bin/eventsdir.sh
+
+List of directories containing registered mp4 files.
+
+### List files
+http://IP:8080/cgi-bin/eventsfile.sh?dirname=2020Y01M01D01H
+
+List of mp4 files contained in a specific directory.
+
+### Delete directories
+http://IP:8080/cgi-bin/eventsdirdel.sh?dir=all
+
+Remove all directories (containing registered mp4 files).
+
+http://IP:8080/cgi-bin/eventsdirdel.sh?dir=2020Y01M01D01H
+
+Remove directory /tmp/sd/record/2020Y01M01D01H (directory containing registered mp4 files).
+
+### Delete file
+http://IP:8080/cgi-bin/eventsfiledel.sh?file=2020Y01M01D01H/00M00S60.mp4
+
+Remove file /tmp/sd/record/2020Y01M01D01H/00M00S60.mp4
+
+### Get recorded videos
+http://IP:8080/cgi-bin/getlastrecordedvideo.sh
+
+Use. Available variables:
+
+"oldness" variable. Defines which video to retrieve..
+
+- "0" (default) or "1" means latest already available.
+
+- greater than "0" specifies the oldness, so "3" means the third oldest video. Only looks into the current hour folder. So if value is greater than the videos in the latest hour folder, the last one will be sent.
+
+"type" variable. Defines what to retrieve.
+
+- "1" (default). Gets relative name in the format of DIR/VIDEO.mp4
+
+- "2". Gets full URL video.
+
+- "3". Gets the video itself as video/mp4 inline.
+
+- "4". Gets the video itself as video/mp4 attachment.
+
+
+Examples of use:
+
+http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=0&type=4 -- Send the last video as an attachment.
+
+http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=0&type=3 -- Show the last video inline in the browser.
+
+http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?type=1            -- Send the relative route of the last available video.
+
+http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=2&type=2  -- Send the URL of the second to last available video.
 
 ## Configuration
 ### Get configuration
@@ -26,7 +84,6 @@ http://IP:8080/cgi-bin/get_configs.sh?conf=CONF
 | --- | --- |
 | system | Get system configuration |
 | mqtt | Get mqtt configuration |
-| camera | Get camera settings |
 
 ### Set configuration
 http://IP:8080/cgi-bin/set_configs.sh?conf=CONF
@@ -35,7 +92,6 @@ http://IP:8080/cgi-bin/set_configs.sh?conf=CONF
 | --- | --- |
 | system | Update system configuration |
 | mqtt | Update mqtt configuration |
-| camera | Update camera settings |
 
 Need POST mehod with a json file.
 
@@ -49,7 +105,7 @@ http://IP:8080/cgi-bin/hostname.js
 ### Load settings from file
 http://IP:8080/cgi-bin/load.sh
 
-Load configuration file (it requires post methid).
+Load configuration file (it requires post method).
 
 ### Save settings to file
 http://IP:8080/cgi-bin/save.sh
