@@ -27,7 +27,7 @@ http://IP:8080/cgi-bin/eventsdir.sh
 List of directories containing registered mp4 files.
 
 ### List files
-http://IP:8080/cgi-bin/eventsfile.sh?dirname=2020Y01M01D01H
+http://IP:8080/cgi-bin/eventsfile.sh?dirname=20200101/10
 
 List of mp4 files contained in a specific directory.
 
@@ -36,14 +36,14 @@ http://IP:8080/cgi-bin/eventsdirdel.sh?dir=all
 
 Remove all directories (containing registered mp4 files).
 
-http://IP:8080/cgi-bin/eventsdirdel.sh?dir=2020Y01M01D01H
+http://IP:8080/cgi-bin/eventsdirdel.sh?dir=20200101/10
 
-Remove directory /tmp/sd/record/2020Y01M01D01H (directory containing registered mp4 files).
+Remove directory /mnt/mmc/alarm_record/20200101/10 (directory containing registered mp4 files).
 
 ### Delete file
-http://IP:8080/cgi-bin/eventsfiledel.sh?file=2020Y01M01D01H/00M00S60.mp4
+http://IP:8080/cgi-bin/eventsfiledel.sh?file=20200101/10/ARC20200101100320.mp4
 
-Remove file /tmp/sd/record/2020Y01M01D01H/00M00S60.mp4
+Remove file /mnt/mmc/alarm_record/20200101/10/ARC20200101100320.mp4
 
 ### Get recorded videos
 http://IP:8080/cgi-bin/getlastrecordedvideo.sh
