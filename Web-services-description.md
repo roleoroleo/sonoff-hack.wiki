@@ -4,6 +4,7 @@ There are web services useful for many functions. The default format is JSON (or
 
 - [Snapshot](#snapshot)
 - [Record](#record)
+- [Motion events management](#motion-events-management)
 - [Configuration](#configuration)
 - [Maintenance](#maintenance)
 - [Service start and stop](#service-start-and-stop)
@@ -140,4 +141,9 @@ http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=P
 http://IP:8080/cgi-bin/ptz.sh?dir=DIRECTION
 
 DIRECTION=left, right, up or down (required option).
+
+### Go to preset
+http://IP:8080/cgi-bin/preset.sh?num=NUMBER
+
+NUMBER=preset number (required option).
 
