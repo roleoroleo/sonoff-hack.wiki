@@ -131,7 +131,7 @@ http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=P
 
 | name | action | param1 | param2 | description |
 | --- | --- | --- | --- | --- |
-| onvif | start/stop | low/high/both | yes/no | Start onvif: use param1 to set resolution and param2 to set snapshot watermark (param2 is available only if action = start |
+| onvif | start/stop | low/high/both | N/A | Start onvif: use param1 to set resolution |
 | wsdd | start/stop | N/A | N/A | Start onvif web service discovery |
 | ftpd | start/stop | busybox/pure-ftpd | N/A | Start ftpd: use param1 to set which daemon use |
 | mqtt | start/stop | N/A | N/A | Start mqtt to send motion events to a broker |
