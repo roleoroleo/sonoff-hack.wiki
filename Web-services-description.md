@@ -143,7 +143,9 @@ http://IP:8080/cgi-bin/ptz.sh?dir=DIRECTION
 DIRECTION=left, right, up or down (required option).
 
 ### Go to preset
-http://IP:8080/cgi-bin/preset.sh?num=NUMBER
+http://IP:8080/cgi-bin/preset.sh?action=ACTION&num=NUMBER&name=NAME
 
-NUMBER=preset number (required option).
-
+| action | num | name |
+| --- | --- | --- | --- | --- |
+| go_preset | 0-14 | N/A |
+| set_preset | 0-9 | preset name |
