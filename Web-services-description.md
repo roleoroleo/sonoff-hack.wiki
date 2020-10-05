@@ -146,6 +146,6 @@ DIRECTION=left, right, up or down (required option).
 http://IP:8080/cgi-bin/preset.sh?action=ACTION&num=NUMBER&name=NAME
 
 | action | num | name |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | go_preset | 0-14 | N/A |
 | set_preset | 0-9 | preset name |
