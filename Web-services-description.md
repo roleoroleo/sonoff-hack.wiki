@@ -11,7 +11,9 @@ There are web services useful for many functions. The default format is JSON (or
 - [PTZ](#ptz)
 
 ## Snapshot
-http://IP:8080/cgi-bin/snapshot.sh
+http://IP:8080/cgi-bin/snapshot.sh?file=FILE
+
+FILE: name of the file you want to save in /mnt/mmc/sonoff-hack/www/alarm_record/ (default returns image/jpeg)
 
 ## Record
 http://IP:8080/cgi-bin/record.sh?name=NAME
@@ -118,7 +120,6 @@ http://IP:8080/cgi-bin/fw_upgrade.sh?get=info
 
 Get upgrade info.
 
-
 http://IP:8080/cgi-bin/fw_upgrade.sh?get=upgrade
 
 Start upgrade procedure.
@@ -131,10 +132,10 @@ http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=P
 
 | name | action | param1 | param2 | description |
 | --- | --- | --- | --- | --- |
-| onvif | start/stop | low/high/both | N/A | Start onvif: use param1 to set resolution |
-| wsdd | start/stop | N/A | N/A | Start onvif web service discovery |
-| ftpd | start/stop | busybox/pure-ftpd | N/A | Start ftpd: use param1 to set which daemon use |
-| mqtt | start/stop | N/A | N/A | Start mqtt to send motion events to a broker |
+| onvif | start/stop/status | low/high/both | N/A | onvif: use param1 to set resolution |
+| wsdd | start/stop/status | N/A | N/A | onvif web service discovery |
+| ftpd | start/stop/status | busybox/pure-ftpd | N/A | ftpd: use param1 to set which daemon use |
+| mqtt | start/stop/status | N/A | N/A | mqtt to send motion events to a broker |
 
 ## PTZ
 ### Move manually
