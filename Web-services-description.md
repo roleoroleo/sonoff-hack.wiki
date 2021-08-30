@@ -4,6 +4,7 @@ There are web services useful for many functions. The default format is JSON (or
 
 - [Snapshot](#snapshot)
 - [Record](#record)
+- [Privacy](#privacy)
 - [Motion events management](#motion-events-management)
 - [Configuration](#configuration)
 - [Maintenance](#maintenance)
@@ -21,6 +22,12 @@ http://IP:8080/cgi-bin/record.sh?name=NAME
 Start recording of a short video: about 40 seconds starting 5 seconds in the past.
 
 Returns the path of the file.
+
+## Privacy
+http://IP:8080/cgi-bin/privacy.sh?value=VALUE
+
+VALUE: on, off or status
+Set privacy on or off, or get the status. Privacy "on" means rtsp and snapshot disabled, privacy "off" means rtsp and snapshot enabled.
 
 ## Motion events management
 ### List directories
@@ -132,10 +139,12 @@ http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=P
 
 | name | action | param1 | param2 | description |
 | --- | --- | --- | --- | --- |
+| rtsp| start/stop/status | N/A | N/A | start and stop sonoff rtspd daemon |
 | onvif | start/stop/status | low/high/both | N/A | onvif: use param1 to set resolution |
 | wsdd | start/stop/status | N/A | N/A | onvif web service discovery |
 | ftpd | start/stop/status | busybox/pure-ftpd | N/A | ftpd: use param1 to set which daemon use |
 | mqtt | start/stop/status | N/A | N/A | mqtt to send motion events to a broker |
+| all | start/stop/status | N/A | N/A | all above services |
 
 ## PTZ
 ### Move manually
