@@ -152,7 +152,7 @@ http://IP:8080/cgi-bin/ptz.sh?dir=DIRECTION
 
 DIRECTION=left, right, up or down (required option).
 
-### Go to preset
+### Go to or set preset
 http://IP:8080/cgi-bin/preset.sh?action=ACTION&num=NUMBER&name=NAME
 
 | action | num | name |
