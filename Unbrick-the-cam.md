@@ -5,6 +5,7 @@ This procedure allows you to unbrick your cam but you need a backup file (which 
 
 https://github.com/roleoroleo/sonoff-hack/wiki/Dump-your-backup-firmware-(SD-card)
 
+
 1. Copy the file mtd3.bin in your sd card
 
 2. Rename the file user.bin
