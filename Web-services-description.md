@@ -12,50 +12,50 @@ There are web services useful for many functions. The default format is JSON (or
 - [PTZ](#ptz)
 
 ## Snapshot
-http://IP:8080/cgi-bin/snapshot.sh?file=FILE
+http://IP:PORT/cgi-bin/snapshot.sh?file=FILE
 
 FILE: name of the file you want to save in /mnt/mmc/sonoff-hack/www/alarm_record/ (default returns image/jpeg)
 
 ## Record
-http://IP:8080/cgi-bin/record.sh?name=NAME
+http://IP:PORT/cgi-bin/record.sh?name=NAME
 
 Start recording of a short video: about 40 seconds starting 5 seconds in the past.
 
 Returns the path of the file.
 
 ## Privacy
-http://IP:8080/cgi-bin/privacy.sh?value=VALUE
+http://IP:PORT/cgi-bin/privacy.sh?value=VALUE
 
 VALUE: on, off or status
 Set privacy on or off, or get the status. Privacy "on" means rtsp and snapshot disabled, privacy "off" means rtsp and snapshot enabled.
 
 ## Motion events management
 ### List directories
-http://IP:8080/cgi-bin/eventsdir.sh
+http://IP:PORT/cgi-bin/eventsdir.sh
 
 List of directories containing registered mp4 files.
 
 ### List files
-http://IP:8080/cgi-bin/eventsfile.sh?dirname=20200101/10
+http://IP:PORT/cgi-bin/eventsfile.sh?dirname=20200101/10
 
 List of mp4 files contained in a specific directory.
 
 ### Delete directories
-http://IP:8080/cgi-bin/eventsdirdel.sh?dir=all
+http://IP:PORT/cgi-bin/eventsdirdel.sh?dir=all
 
 Remove all directories (containing registered mp4 files).
 
-http://IP:8080/cgi-bin/eventsdirdel.sh?dir=20200101/10
+http://IP:PORT/cgi-bin/eventsdirdel.sh?dir=20200101/10
 
 Remove directory /mnt/mmc/alarm_record/20200101/10 (directory containing registered mp4 files).
 
 ### Delete file
-http://IP:8080/cgi-bin/eventsfiledel.sh?file=20200101/10/ARC20200101100320.mp4
+http://IP:PORT/cgi-bin/eventsfiledel.sh?file=20200101/10/ARC20200101100320.mp4
 
 Remove file /mnt/mmc/alarm_record/20200101/10/ARC20200101100320.mp4
 
 ### Get recorded videos
-http://IP:8080/cgi-bin/getlastrecordedvideo.sh
+http://IP:PORT/cgi-bin/getlastrecordedvideo.sh
 
 Use. Available variables:
 
@@ -88,7 +88,7 @@ http://IP:PORT/cgi-bin/getlastrecordedvideo.sh?oldness=2&type=2  -- Send the URL
 
 ## Configuration
 ### Get configuration
-http://IP:8080/cgi-bin/get_configs.sh?conf=CONF
+http://IP:PORT/cgi-bin/get_configs.sh?conf=CONF
 
 | CONF | action |
 | --- | --- |
@@ -96,7 +96,7 @@ http://IP:8080/cgi-bin/get_configs.sh?conf=CONF
 | mqtt | Get mqtt configuration |
 
 ### Set configuration
-http://IP:8080/cgi-bin/set_configs.sh?conf=CONF
+http://IP:PORT/cgi-bin/set_configs.sh?conf=CONF
 
 | CONF | action |
 | --- | --- |
@@ -106,36 +106,36 @@ http://IP:8080/cgi-bin/set_configs.sh?conf=CONF
 Need POST mehod with a json file.
 
 ### Get status info
-http://IP:8080/cgi-bin/status.json
+http://IP:PORT/cgi-bin/status.json
 
 ### Get hostname
-http://IP:8080/cgi-bin/hostname.js
+http://IP:PORT/cgi-bin/hostname.js
 
 ## Maintenance
 ### Load settings from file
-http://IP:8080/cgi-bin/load.sh
+http://IP:PORT/cgi-bin/load.sh
 
 Load configuration file (it requires post method).
 
 ### Save settings to file
-http://IP:8080/cgi-bin/save.sh
+http://IP:PORT/cgi-bin/save.sh
 
 Save configuration to a file.
 
 ### Upgrade firmware
-http://IP:8080/cgi-bin/fw_upgrade.sh?get=info
+http://IP:PORT/cgi-bin/fw_upgrade.sh?get=info
 
 Get upgrade info.
 
-http://IP:8080/cgi-bin/fw_upgrade.sh?get=upgrade
+http://IP:PORT/cgi-bin/fw_upgrade.sh?get=upgrade
 
 Start upgrade procedure.
 
 ### Reboot the cam
-http://IP:8080/cgi-bin/reboot.sh
+http://IP:PORT/cgi-bin/reboot.sh
 
 ### Service start and stop
-http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=PARAM2
+http://IP:PORT/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=PARAM2
 
 | name | action | param1 | param2 | description |
 | --- | --- | --- | --- | --- |
@@ -148,12 +148,12 @@ http://IP:8080/cgi-bin/service.sh?name=NAME&action=ACTION&param1=PARAM1&param2=P
 
 ## PTZ
 ### Move manually
-http://IP:8080/cgi-bin/ptz.sh?dir=DIRECTION
+http://IP:PORT/cgi-bin/ptz.sh?dir=DIRECTION
 
 DIRECTION=left, right, up or down (required option).
 
 ### Go to or set preset
-http://IP:8080/cgi-bin/preset.sh?action=ACTION&num=NUMBER&name=NAME
+http://IP:PORT/cgi-bin/preset.sh?action=ACTION&num=NUMBER&name=NAME
 
 | action | num | name |
 | --- | --- | --- |
