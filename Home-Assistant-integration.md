@@ -1,13 +1,20 @@
 tested on Home Assistant >= 0.110
 
-# Image support
+# Custom integration
+If you want to integrate your cam automagically, please visit this repo:
+https://github.com/roleoroleo/yi-hack_ha_integration
+
+# Manual integration
+If you want to create entities manually, read below.
+
+## Image support
 This hack implements a standard ONVIF interface, thanks to @KoynovStas - https://github.com/KoynovStas/onvif_srvd
 
 Configure your cam using standard ONVIF integration in Home Assistant.
 RTSP stream and snapshot feature are supported.
 PTZ is also supported for models that have it.
 
-# Event detection
+## Event detection
 The only feature not present in ONVIF is the event detection.
 If you want to use it, configure your cam as a mqtt sensor:
 1. Access to the web interface
@@ -22,13 +29,13 @@ If you want to use it, configure your cam as a mqtt sensor:
 Configure Home Assistant adding a binary sensor like this.
 
 ```
-binary_sensor:
-  - platform: mqtt
-    name: "Motion detection - kitchen"
-    state_topic: "home-assistant/kitchen/motion_detection"
-    payload_on: "ON"
-    qos: 1
-    off_delay: 10
+mqtt:
+  binary_sensor:
+    - state_topic: "home-assistant/kitchen/motion_detection"
+      name: "Motion detection - kitchen"
+      payload_on: "motion_start"
+      payload_off: "motion_stop"
+      qos: 1
 ```
 
 You can also set up a cam that displays screenshots during a motion detection event.
@@ -40,8 +47,8 @@ Add the following steps to the previous configuration.
 Configure Home Assistant adding a camera like this.
 
 ```
-camera:
-  - platform: mqtt
-    name: "Motion detection image - kitchen"
-    topic: "home-assistant/kitchen/motion_detection_image"
+mqtt:
+  camera:
+    - topic: "home-assistant/kitchen/motion_detection_image"
+      name: "Motion detection image - kitchen"
 ```
