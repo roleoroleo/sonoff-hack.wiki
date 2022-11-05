@@ -15,40 +15,37 @@ RTSP stream and snapshot feature are supported.
 PTZ is also supported for models that have it.
 
 ## Event detection
-The only feature not present in ONVIF is the event detection.
-If you want to use it, configure your cam as a mqtt sensor:
-1. Access to the web interface
-2. Go to MQTT section
-3. Enable mqtt and set the server parameters (ip, port, etc...)
-4. Set the topic prefix (e.g. "home-assistant/kitchen")
-5. Set the topic suffix for motion event (e.g. "motion_detection")
-6. Set the motion start message (e.g. "ON")
-7. Check advanced options if you want to change qos or retain parameters.
-8. Save configuration
+The only feature not present in ONVIF is the event detection. You can use the MQTT sensors for this purpose.
 
-Configure Home Assistant adding a binary sensor like this.
+Release 0.1.4 introduced MQTT auto-discovery for Home Assistant, so the MQTT sensors will be available without any configuration of yaml files. You just need to enable mqtt on the camera. If the sensors don't appear on your dashboard you can find the camera under Settings -> devices and add them from there.
 
-```
-mqtt:
-  binary_sensor:
-    - state_topic: "home-assistant/kitchen/motion_detection"
-      name: "Motion detection - kitchen"
-      payload_on: "motion_start"
-      payload_off: "motion_stop"
-      qos: 1
-```
+Access to the web interface
+Go to MQTT section
+Enable mqtt and set the server parameters (ip, port, authentication, etc...)
+Optionally set a name for the device under Home Assistant Discovery -> Name
+For motion events to work on GK-200MP2-B and S-CAM cameras set Motion event location = 0
+All other settings are optional
+Save configuration and reboot
 
-You can also set up a cam that displays screenshots during a motion detection event.
-Add the following steps to the previous configuration.
-1. Set the topic suffix for motion event image (e.g. "motion_detection_image")
-2. Check advanced options if you want to change qos or retain parameters.
-3. Save configuration
+You can also manually configure sensors with the following yaml code. You probably want to configure a custom Topic prefix in the web interface if using these.
 
-Configure Home Assistant adding a camera like this.
+Motion Sensor:
 
 ```
 mqtt:
-  camera:
-    - topic: "home-assistant/kitchen/motion_detection_image"
-      name: "Motion detection image - kitchen"
+binary_sensor:
+- state_topic: "home-assistant/kitchen/motion_detection"
+name: "Motion detection - kitchen"
+payload_on: "motion_start"
+payload_off: "motion_stop"
+qos: 1
+```
+
+Camera that displays screenshots during a motion detection event:
+
+```
+mqtt:
+camera:
+- topic: "home-assistant/kitchen/motion_detection_image"
+name: "Motion detection image - kitchen"
 ```
