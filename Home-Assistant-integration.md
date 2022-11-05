@@ -16,7 +16,7 @@ All other settings are optional
 Save configuration and reboot
 
 Screenshot of mqtt discovered device:
-https://user-images.githubusercontent.com/993482/200114957-8c45d475-1344-49ab-80a8-d35b4eda702b.png
+![mqttha](https://user-images.githubusercontent.com/993482/200114957-8c45d475-1344-49ab-80a8-d35b4eda702b.png)
 
 # Manual integration
 You can also manually configure sensors with the following yaml code. You probably want to configure a custom Topic prefix in the web interface if using these.
