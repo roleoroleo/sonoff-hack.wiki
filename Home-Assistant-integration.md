@@ -7,13 +7,7 @@ https://github.com/roleoroleo/yi-hack_ha_integration
 # Auto-discovery
 Release 0.1.4 introduced MQTT auto-discovery for Home Assistant, so the MQTT sensors will be available without any configuration of yaml files. You just need to enable mqtt on the camera. If the sensors don't appear on your dashboard you can find the camera under Settings -> devices and add them from there.
 
-Access to the web interface
-Go to MQTT section
-Enable mqtt and set the server parameters (ip, port, authentication, etc...)
-Optionally set a name for the device under Home Assistant Discovery -> Name
-For motion events to work on GK-200MP2-B and S-CAM cameras set `Motion event location = 0`
-All other settings are optional
-Save configuration and reboot
+Access the web interface and go to the MQTT section, enable mqtt and set the server parameters (ip, port, authentication, etc...). Optionally set a name for the device under Home Assistant Discovery -> Name. For motion events to work on GK-200MP2-B and S-CAM cameras set `Motion event location = 0`. All other settings are optional, save configuration and reboot camera.
 
 Screenshot of mqtt discovered device:
 ![mqttha](https://user-images.githubusercontent.com/993482/200114957-8c45d475-1344-49ab-80a8-d35b4eda702b.png)
